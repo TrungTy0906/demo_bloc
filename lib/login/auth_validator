@@ -1,0 +1,21 @@
+String? validateEmail(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Please enter an email';
+  }
+  final regex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
+  if (!regex.hasMatch(value)) {
+    return 'Please enter a valid email';
+  }
+  return null;
+}
+
+String? validatePassword(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Please enter password';
+  }
+  if (value.length < 6) {
+    return 'The password must be at least 6 characters';
+  } else {
+    return null;
+  }
+}
